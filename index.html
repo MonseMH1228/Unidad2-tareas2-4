@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Senators</h1>
+    <p>
+        First convened in 1789, the composition and powers of the Senate are established 
+        in Article One of the U.S. Constitution. Each state is represented by two senators, 
+        regardless of population, who serve staggered six-year terms. The Senate has 
+        several exclusive powers not granted to the House, including consenting to 
+        treaties as a precondition to their ratification and consenting to or confirming 
+        appointments of Cabinet secretaries, federal judges, other federal executive 
+        officials, military officers, regulatory officials, ambassadors, and other federal 
+        uniformed officers, as well as trial of federal officials impeached by the House.
+    </p>
+
+    <div>
+        <label for="">Democrat</label>
+        <input type="checkbox" value="D"  name="" class="checkBoxParty" checked >
+        <label for="">Republican</label>
+        <input type="checkbox" value="R" name="" class="checkBoxParty" checked >
+        <label for="">Independet</label>
+        <input type="checkbox" value="I" name="" class="checkBoxParty" checked  >
+        <select name="" id="selectorEstados">
+            <option value="abbreviation" id="">states</option>
+        </select>
+    </div>
+    <br>
+    <br>
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Party</th>
+                <th>State</th>
+                <th>Years in Office</th>
+                <th>% Votes with Party</th>
+            </tr>
+        </thead>
+        <tbody id = "table_diputados"></tbody>
+    </table>
+    </div>
+    </div>
+<!-- Scrip tipo "module" este trae datos desde otro script, es este caso esta importando un Json
+ atraves del metodo fetch  -->
+<script type="module">
+    const nameState = {
+            "states":[
+    {
+        "name": "Alabama",
+        "abbreviation": "AL"
+    },
+    {
+        "name": "Alaska",
+        "abbreviation": "AK"
+    },
+    {
+        "name": "American Samoa",
+        "abbreviation": "AS"
+    },
+    {
+        "name": "Arizona",
+        "abbreviation": "AZ"
+    },
+    {
+        "name": "Arkansas",
+        "abbreviation": "AR"
+    },
+    {
+        "name": "California",
+        "abbreviation": "CA"
+    },
+    {
+        "name": "Colorado",
+        "abbreviation": "CO"
+    },
+    {
+        "name": "Connecticut",
+        "abbreviation": "CT"
+    },
+    {
+        "name": "Delaware",
+        "abbreviation": "DE"
+    },
+    {
+        "name": "District Of Columbia",
+        "abbreviation": "DC"
+    },
+    {
+        "name": "Federated States Of Micronesia",
+        "abbreviation": "FM"
+    },
+    {
+        "name": "Florida",
+        "abbreviation": "FL"
+    },
+    {
+        "name": "Georgia",
+        "abbreviation": "GA"
+    },
+    {
+        "name": "Guam",
+        "abbreviation": "GU"
+    },
+    {
+        "name": "Hawaii",
+        "abbreviation": "HI"
+    },
+    {
+        "name": "Idaho",
+        "abbreviation": "ID"
+    },
+    {
+        "name": "Illinois",
+        "abbreviation": "IL"
+    },
+    {
+        "name": "Indiana",
+        "abbreviation": "IN"
+    },
+    {
+        "name": "Iowa",
+        "abbreviation": "IA"
+    },
+    {
+        "name": "Kansas",
+        "abbreviation": "KS"
+    },
+    {
+        "name": "Kentucky",
+        "abbreviation": "KY"
+    },
+    {
+        "name": "Louisiana",
+        "abbreviation": "LA"
+    },
+    {
+        "name": "Maine",
+        "abbreviation": "ME"
+    },
+    {
+        "name": "Marshall Islands",
+        "abbreviation": "MH"
+    },
+    {
+        "name": "Maryland",
+        "abbreviation": "MD"
+    },
+    {
+        "name": "Massachusetts",
+        "abbreviation": "MA"
+    },
+    {
+        "name": "Michigan",
+        "abbreviation": "MI"
+    },
+    {
+        "name": "Minnesota",
+        "abbreviation": "MN"
+    },
+    {
+        "name": "Mississippi",
+        "abbreviation": "MS"
+    },
+    {
+        "name": "Missouri",
+        "abbreviation": "MO"
+    },
+    {
+        "name": "Montana",
+        "abbreviation": "MT"
+    },
+    {
+        "name": "Nebraska",
+        "abbreviation": "NE"
+    },
+    {
+        "name": "Nevada",
+        "abbreviation": "NV"
+    },
+    {
+        "name": "New Hampshire",
+        "abbreviation": "NH"
+    },
+    {
+        "name": "New Jersey",
+        "abbreviation": "NJ"
+    },
+    {
+        "name": "New Mexico",
+        "abbreviation": "NM"
+    },
+    {
+        "name": "New York",
+        "abbreviation": "NY"
+    },
+    {
+        "name": "North Carolina",
+        "abbreviation": "NC"
+    },
+    {
+        "name": "North Dakota",
+        "abbreviation": "ND"
+    },
+    {
+        "name": "Northern Mariana Islands",
+        "abbreviation": "MP"
+    },
+    {
+        "name": "Ohio",
+        "abbreviation": "OH"
+    },
+    {
+        "name": "Oklahoma",
+        "abbreviation": "OK"
+    },
+    {
+        "name": "Oregon",
+        "abbreviation": "OR"
+    },
+    {
+        "name": "Palau",
+        "abbreviation": "PW"
+    },
+    {
+        "name": "Pennsylvania",
+        "abbreviation": "PA"
+    },
+    {
+        "name": "Puerto Rico",
+        "abbreviation": "PR"
+    },
+    {
+        "name": "Rhode Island",
+        "abbreviation": "RI"
+    },
+    {
+        "name": "South Carolina",
+        "abbreviation": "SC"
+    },
+    {
+        "name": "South Dakota",
+        "abbreviation": "SD"
+    },
+    {
+        "name": "Tennessee",
+        "abbreviation": "TN"
+    },
+    {
+        "name": "Texas",
+        "abbreviation": "TX"
+    },
+    {
+        "name": "Utah",
+        "abbreviation": "UT"
+    },
+    {
+        "name": "Vermont",
+        "abbreviation": "VT"
+    },
+    {
+        "name": "Virgin Islands",
+        "abbreviation": "VI"
+    },
+    {
+        "name": "Virginia",
+        "abbreviation": "VA"
+    },
+    {
+        "name": "Washington",
+        "abbreviation": "WA"
+    },
+    {
+        "name": "West Virginia",
+        "abbreviation": "WV"
+    },
+    {
+        "name": "Wisconsin",
+        "abbreviation": "WI"
+    },
+    {
+        "name": "Wyoming",
+        "abbreviation": "WY"
+    }
+]}
+
+        import { fetchJson, makeMemberRows } from './script/html.js';
+        const API_URL = './src/congre.json';
+
+        function cargarEstados() {
+            const selectorEstados = document.getElementById('selectorEstados');
+
+            selectorEstados.innerHTML = '<option value="">Seleccione...</option>';
+
+            nameState.states.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.abbreviation;
+                option.textContent = item.name;
+            selectorEstados.appendChild(option);
+    });
+}
+
+        function obtenerDatos() {
+            const checkboxes = document.querySelectorAll('.checkBoxParty:checked');
+            return Array.from(checkboxes).map(cb => cb.value);
+        }
+
+        function obtenerEstado(){
+            return document.getElementById('selectorEstados').value;
+        }
+
+        async function loadDiputados() {
+            const data = await fetchJson(API_URL);
+            const partidos = obtenerDatos();
+            const estado = obtenerEstado();
+            document.querySelector('#table_diputados').innerHTML =
+            makeMemberRows(data, partidos, estado);
+        }
+
+        document.querySelectorAll('.checkBoxParty').forEach(cb => {
+        cb.addEventListener('change', loadDiputados);
+        });
+        document.getElementById('selectorEstados')
+        .addEventListener('change', loadDiputados);
+
+        function compracion(){
+            const estadoMap = {};
+            nameState.states.forEach(e=>{
+                estadoMap[e.abbreviation] = e.name
+            })
+            console.log(estadoMap)
+            return estadoMap;
+        }
+        //document.getElementById('change', loadDiputados)
+        cargarEstados();
+        loadDiputados();
+</script>
+<!-- controlador Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
