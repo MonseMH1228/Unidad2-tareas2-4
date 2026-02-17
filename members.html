@@ -7,6 +7,47 @@
     <title>Document</title>
 </head>
 <body>
+    <div>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">Navbar</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Data
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="members.html?chamber=house">Congrest</a></li>
+                <li><a class="dropdown-item" href="members.html?chamber=senate">Senate</a></li>
+            </ul>
+            </li>
+            <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Attendence
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="attendance.html?chamber=house">Congrest</a></li>
+                <li><a class="dropdown-item" href="attendance.html?chamber=senate">Senate</a></li>
+            </ul>
+            </li>
+                        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Lotelty
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="lotelty.html?chamber=house">Congrest</a></li>
+                <li><a class="dropdown-item" href="lotelty.html?chamber=senate">Senate</a></li>
+            </ul>
+            </li>
+        </ul>
+        </div>
+    </div>
+    </nav>
+    </div>
     <div class="container">
         <h1>Senators</h1>
     <p>
@@ -43,7 +84,9 @@
                 <th>% Votes with Party</th>
             </tr>
         </thead>
-        <tbody id = "table_diputados"></tbody>
+        <tbody id = "table_diputados">
+            <!-- Sin contenido pues este se crea desde el html.js -->
+        </tbody>
     </table>
     </div>
     </div>
@@ -296,11 +339,13 @@
 
    
 
-        import { fetchJson, makeMemberRows } from './script/html.js';
+        import { fetchJson } from '/script/data.js';
+        import {makeMemberRows} from '/script/html.js';
+        //Estructura del "chamber" (enmascaramiento de liga)
         const params = new URLSearchParams(window.location.search);
         let chamber = params.get("chamber");
-
-                    if (chamber !== "house" && chamber !== "senate") {
+            //Sentencia para predeterminar la pagina "senate"
+            if (chamber !== "house" && chamber !== "senate") {
                 chamber = "senate";
             }
 
@@ -310,6 +355,7 @@
 
         //const API_URL = './src/congre.json';
 
+        //funcion para cargar los nombres de los estados enel selector
         function cargarEstados() {
             const selectorEstados = document.getElementById('selectorEstados');
             selectorEstados.innerHTML = '<option value="">Seleccione...</option>';
@@ -356,6 +402,11 @@
         //document.getElementById('change', loadDiputados)
         cargarEstados();
         loadDiputados();
+
+        const data = await fetchJson(API_URL);
+console.log(data);
+
+
 </script>
 <!-- controlador Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
